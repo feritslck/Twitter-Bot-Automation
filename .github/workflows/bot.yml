@@ -32,10 +32,10 @@ jobs:
           ACCESS_TOKEN_SECRET: ${{ secrets.ACCESS_TOKEN_SECRET }}
         run: python final_bot.py
 
-      - name: İndeksi Güncelle (Git Commit)
+      - name: İndeksi kaydet
         run: |
-          git config --global user.name 'GitHub Action'
-          git config --global user.email 'action@github.com'
+          git config --global user.name 'bot'
+          git config --global user.email 'bot@bot.com'
           git add index.txt
-          git commit -m "İndeks güncellendi: $(cat index.txt)" || echo "Değişiklik yok"
+          git commit -m "İndeks güncellendi" || echo "Değişiklik yok"
           git push
